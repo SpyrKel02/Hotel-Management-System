@@ -26,6 +26,13 @@ public class SystemLogs {
 
     public SystemLogs(){}
 
+    public SystemLogs(String actionType, String actionDescription, String tableName){
+        this.actionType = actionType;
+        this.actionDescription = actionDescription;
+        this.tableName = tableName;
+        this.actionCreatedAt = LocalDateTime.now();
+    }
+
     public Integer getLogId(){return this.logID;}
     public String getActionType(){return this.actionType;}
     public String getActionDescription(){return this.actionDescription;}

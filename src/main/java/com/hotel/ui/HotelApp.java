@@ -25,6 +25,7 @@ public class HotelApp extends Application {
     private ReservationDao reservationDao;
     private ReservationController reservationController;
     private DashboardDao dashboardDao;
+    private SystemLogsDao systemLogsDao;
 
     @Override
     public void start(Stage primaryStage){
@@ -38,6 +39,7 @@ public class HotelApp extends Application {
         this.reservationDao = new ReservationDao(sessionFactory);
         this.reservationController = new ReservationController(sessionFactory,roomDao);
         this.dashboardDao = new DashboardDao(sessionFactory);
+        this.systemLogsDao = new SystemLogsDao(sessionFactory);
 
         mainLayout = new BorderPane();
         mainLayout.setLeft(sideMenu(sessionFactory));
@@ -66,7 +68,7 @@ public class HotelApp extends Application {
         Button btnBookingsList = MenuButton("Κρατήσεις");
         Button btnSearch = MenuButton("Αναζήτηση & Στατιστικά");
         Button btnCustomers = MenuButton("Πελάτες");
-        Button btnLogs = MenuButton("Καταγραφή Ενεργειών");
+        Button btnSystemLogs = MenuButton("Καταγραφή Ενεργειών");
 
         //ενέργειες κουμπιών
         btnDashboard.setOnAction(event -> {
@@ -87,11 +89,14 @@ public class HotelApp extends Application {
         });
         btnCustomers.setOnAction(event -> {
             CustomerView view = new CustomerView(customerDao, reservationDao);
-           mainLayout.setCenter(view.getView());
+            mainLayout.setCenter(view.getView());
         });
-        btnLogs.setOnAction(event -> mainLayout.setCenter(placeholder("Καταγραφή Ενεργειών")));
+        btnSystemLogs.setOnAction(event -> {
+            SystemLogsView view = new SystemLogsView(systemLogsDao);
+            mainLayout.setCenter(view.getView());
+        });
 
-        menu.getChildren().addAll(brandLabel,btnDashboard,btnBooking, btnBookingsList, btnSearch, btnCustomers, btnLogs);
+        menu.getChildren().addAll(brandLabel,btnDashboard,btnBooking, btnBookingsList, btnSearch, btnCustomers, btnSystemLogs);
 
         return menu;
     }
