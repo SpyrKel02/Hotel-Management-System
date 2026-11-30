@@ -119,6 +119,27 @@ public class BookingsListView {
 
         TableColumn<Reservation, String> statusCol = new TableColumn<>("Κατάσταση");
         statusCol.setCellValueFactory(cell -> new SimpleObjectProperty<>(cell.getValue().getStatus()));
+
+        statusCol.setCellFactory(column -> new TableCell<Reservation,String>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if(empty || item==null){
+                    setText(null);
+                    setStyle("");
+                }else{
+                    setText(item);
+                    if("Confirmed".equalsIgnoreCase(item)){
+                        setStyle("-fx-text-fill: #27ae60; -fx-font-weight: bold;");
+                    }else if("Cancelled".equalsIgnoreCase(item)){
+                        setStyle("-fx-text-fill: #e74c3c; -fx-font-weight: bold;");
+                    }else{
+                        setStyle("");
+                    }
+                }
+            }
+        });
+
         statusCol.setPrefWidth(105);
 
         tableView.getColumns().addAll(idCol, customerCol, emailCol,roomCol, checkInCol, checkOutCol, servicesCol, priceCol, statusCol);

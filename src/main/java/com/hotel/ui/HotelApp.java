@@ -93,7 +93,7 @@ public class HotelApp extends Application {
             mainLayout.setCenter(view.getView());
         });
         btnSystemLogs.setOnAction(event -> {
-            SystemLogsView view = new SystemLogsView(systemLogsDao);
+            SystemLogsView view = new SystemLogsView(systemLogsDao, reservationController);
             mainLayout.setCenter(view.getView());
         });
 
@@ -113,13 +113,6 @@ public class HotelApp extends Application {
         btn.setOnMouseExited(e -> btn.setStyle(normalStyle));
 
         return btn;
-    }
-
-    private VBox placeholder(String text){
-        VBox box = new VBox(new Label(text));
-        box.setPadding(new Insets(30));
-        box.setStyle("-fx-font-size: 20px; -fx-font-weight: bold;");
-        return box;
     }
 
     @Override

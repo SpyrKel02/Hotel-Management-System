@@ -1,5 +1,6 @@
 package com.hotel.ui.screens;
 
+import com.hotel.controller.ReservationController;
 import com.hotel.model.logs.SystemLogsDao;
 import com.hotel.model.logs.SystemLogs;
 import javafx.beans.property.SimpleStringProperty;
@@ -18,9 +19,11 @@ import java.util.List;
 public class SystemLogsView {
 
     private final SystemLogsDao systemLogsDao;
+    private final ReservationController reservationController;
 
-    public SystemLogsView(SystemLogsDao systemLogsDao){
+    public SystemLogsView(SystemLogsDao systemLogsDao, ReservationController reservationController) {
         this.systemLogsDao = systemLogsDao;
+        this.reservationController = reservationController;
     }
 
     public ScrollPane getView(){
@@ -46,7 +49,12 @@ public class SystemLogsView {
         refreshBtn.setStyle("-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-radius: 8; " +
                 "-fx-background-radius: 8; -fx-padding: 8 16; -fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-cursor: hand;");
 
-        headerBox.getChildren().addAll(header, spacer, refreshBtn);
+        Button doubleBookingBtn = new Button("Δοκιμή Double Booking");
+        doubleBookingBtn.setStyle("-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-weight: bold; " +
+                "-fx-background-radius: 8; -fx-padding: 8 16; -fx-cursor: hand;");
+
+        headerBox.getChildren().addAll(header, spacer, doubleBookingBtn,refreshBtn);
+        headerBox.setSpacing(10);
 
         //πίνακας καταγραφών
         VBox tableCard = new VBox(12);
@@ -80,6 +88,8 @@ public class SystemLogsView {
         descCol.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getActionDescription()));
         descCol.setPrefWidth(420);
 
+
+
         tableView.getColumns().addAll(idCol, dateCol, actionCol, descCol);
 
         Runnable loadLogs = () -> {
@@ -87,6 +97,20 @@ public class SystemLogsView {
             tableView.setItems(FXCollections.observableArrayList(logs));
             countLabel.setText("Σύνολο Καταγραφών: "+logs.size());
         };
+
+        doubleBookingBtn.setOnAction(event -> {
+            String result = reservationController.DoubleBookingSimulation();
+
+            loadLogs.run();
+
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Έλεγχος Concurrency");
+            alert.setHeaderText("Προσομοίωση Ταυτόχρονης Κράτησης (Double Booking)");
+            alert.setContentText(result);
+            alert.showAndWait();
+        });
+
+
         loadLogs.run();
         refreshBtn.setOnAction(event -> loadLogs.run() );
 
