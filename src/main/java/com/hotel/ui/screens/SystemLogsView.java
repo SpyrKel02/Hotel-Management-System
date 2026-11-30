@@ -1,8 +1,7 @@
 package com.hotel.ui.screens;
 
-import com.hotel.model.dao.SystemLogsDao;
+import com.hotel.model.logs.SystemLogsDao;
 import com.hotel.model.logs.SystemLogs;
-import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;

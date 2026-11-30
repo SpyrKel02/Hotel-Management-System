@@ -42,4 +42,10 @@ public class Customer {
     public String getLastName(){return this.lastName;}
     public String getEmail(){return this.email;}
     public String getPhone(){return this.phone;}
+
+    @Override
+    public String toString() {
+        return "Customer ID: " + id + " (" + firstName + " " + lastName + ")";
+    }
+
 }

@@ -4,6 +4,7 @@ import com.hotel.controller.ReservationController;
 import com.hotel.model.dao.*;
 import com.hotel.model.database_connection.HibernateUtil;
 import com.hotel.model.database_filler.DatabaseFiller;
+import com.hotel.model.logs.SystemLogsDao;
 import com.hotel.ui.screens.*;
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -126,7 +127,5 @@ public class HotelApp extends Application {
         HibernateUtil.shutdown();
     }
 
-    public static void main(String[] args) {
-        launch(args);
-    }
+    public static void main(String[] args) {launch(args);}
 }

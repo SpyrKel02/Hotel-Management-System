@@ -1,5 +1,6 @@
 package com.hotel.model.dao;
 
+import com.hotel.model.logs.SystemLogs;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -17,33 +18,46 @@ public class GenericDao <T,ID>{
 
     public SessionFactory getSessionFactory() { return sessionFactory; }
 
-    public void save(T entity){// δημιουργία και αποθήκευση entity
-        try(Session session = sessionFactory.openSession()){
-            Transaction transaction = session.beginTransaction();
-            session.persist(entity);
+    public void save(T entity) { // δημιουργία και αποθήκευση entity
+        Transaction transaction = null;
+        try (Session session = sessionFactory.openSession()) {
+            transaction = session.beginTransaction();
+            session.persist(entity); // υπεύθυνο για το save
             transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+            e.printStackTrace();
         }
     }
 
-    public void update(T entity){
-        try(Session session = sessionFactory.openSession()){
-            Transaction transaction = session.beginTransaction();
-            session.merge(entity);
+    public void update(T entity) {
+        Transaction transaction = null;
+        try(Session session = sessionFactory.openSession()) {
+            transaction = session.beginTransaction();
+            session.merge(entity); // υπεύθυνο για το update
             transaction.commit();
+        }catch (Exception e){
+            if(transaction != null && transaction.isActive()){
+                transaction.rollback();
+            }
+            e.printStackTrace();
         }
     }
 
-    public void delete(T entity){
-        try(Session session = sessionFactory.openSession()){
-            Transaction transaction = session.beginTransaction();
-            session.remove(session.contains(entity) ? entity : session.merge(entity));
+    public void delete(T entity) {
+        Transaction transaction = null;
+        try (Session session = sessionFactory.openSession()) {
+            transaction = session.beginTransaction();
+            T managedEntity = session.contains(entity) ? entity : session.merge(entity);
+            session.remove(managedEntity); // υπεύθυνο για το delete
             transaction.commit();
-        }
-    }
-
-    public T findById(ID id){//αναζήτηση με βάση το primary key
-        try(Session session = sessionFactory.openSession()){
-            return session.get(entityType, id);
+        } catch (Exception e) {
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+            e.printStackTrace();
         }
     }
 

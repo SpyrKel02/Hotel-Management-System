@@ -76,7 +76,7 @@ public class SearchQueriesView {
         Button q2btn = new Button("Εκτέλεση ");
         q2btn.setStyle(runBtnStyle);
         HBox row2 = new HBox(10,
-                createQuery("Q1"),
+                createQuery("Q2"),
                 new Label("Στατιστικά & Έσοδα ανά Τύπο Δωματίου"),
                 roomTypeBox,q2btn);
         row2.setAlignment(Pos.CENTER_LEFT);

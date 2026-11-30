@@ -46,4 +46,10 @@ public class Room {
     public String getStatus(){return this.status;}
     public BigDecimal getPricePerNight(){return this.pricePerNight;}
     public String getRoomType(){return this.roomType;}
+
+    @Override
+    public String toString() {
+        return "Room " + roomNumber + " (ID: " + id + ")";
+    }
+
 }

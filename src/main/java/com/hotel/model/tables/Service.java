@@ -34,4 +34,9 @@ public class Service {
     public Integer getServiceId(){return this.id;}
     public String getServiceName(){return this.serviceName;}
     public BigDecimal getServicePrice(){return this.servicePrice;}
+
+    public String toString(){
+        return "Service "+serviceName;
+    }
+
 }

@@ -86,4 +86,10 @@ public class Reservation {
 
     public void setServices(List<Service> services){this.services=services;}
     public List<Service> getServices(){return this.services;}
+
+    @Override
+    public String toString() {
+        return "Reservation ID: " + id;
+    }
+
 }
