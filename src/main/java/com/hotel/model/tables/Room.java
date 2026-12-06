@@ -36,11 +36,6 @@ public class Room {
         this.roomType = roomType;
     }
 
-    public void setRoomNumber(String roomNumber){this.roomNumber = roomNumber;}
-    public void setStatus(String status){this.status = status;}
-    public void setRoomType(String roomType){this.roomType = roomType;}
-    public void setPricePerNight(BigDecimal pricePerNight){this.pricePerNight = pricePerNight;}
-
     public Integer getRoomId() {return id;}
     public String getRoomNumber(){return this.roomNumber;}
     public String getStatus(){return this.status;}

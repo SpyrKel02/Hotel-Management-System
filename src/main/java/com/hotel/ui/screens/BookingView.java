@@ -65,18 +65,20 @@ public class BookingView {
         leftColumn.setStyle("-fx-background-color: white;" +
                 "-fx-padding: 20; -fx-background-radius: 8; " +
                 "-fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 10, 0, 0, 4);");//ορίζει λευκό φόντο, γωνίες και σκιά
-        Label label1 = new Label("1: Επιλογή Ημερομηνιών & Ατόμων");
+        Label label1 = new Label("Επιλογή Ημερομηνιών & Ατόμων");
         label1.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #34495e;");
 
         //αρχή δημιουργίας των ημερομηνιών
         checkInPicker = new DatePicker(LocalDate.now().plusDays(1));
+        checkInPicker.setPrefWidth(130);
         checkOutPicker = new DatePicker(LocalDate.now().plusDays(3));
+        checkOutPicker.setPrefWidth(130);
 
         adultsSpinner = new Spinner<>(1,6,2);//Spinner για επιλογή ενηλίκων από 1 εώς 6 με default τιμή 2
         adultsSpinner.setPrefWidth(80);
 
         childrenSpinner = new Spinner<>(0,4,0);//Spinner για επιλογή παιδιών από 0 εώς 4 με default τιμή 0
-        checkInPicker.setPrefWidth(80);
+        childrenSpinner.setPrefWidth(80);
 
         checkInPicker.setOnAction(event -> updateEstimatedPrice());
         checkOutPicker.setOnAction(event -> updateEstimatedPrice());

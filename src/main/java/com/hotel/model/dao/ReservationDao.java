@@ -18,14 +18,4 @@ public class ReservationDao extends GenericDao<Reservation,Integer>{
             return session.createQuery(sql,Reservation.class).list();
         }
     }
-
-    public void calculateTotalBill(Integer reservationId){
-        try(Session session =  getSessionFactory().openSession()){
-            org.hibernate.Transaction transaction = session.beginTransaction();
-            session.createNativeQuery("CALL calculate_reservation_total(:resId)",Object.class)
-                    .setParameter("resId",reservationId)
-                    .executeUpdate();
-            transaction.commit();
-        }
-    }
 }

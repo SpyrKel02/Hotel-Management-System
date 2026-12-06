@@ -1,5 +1,6 @@
 package com.hotel.controller;
 
+import com.hotel.model.dao.ReservationDao;
 import com.hotel.model.dao.RoomDao;
 import com.hotel.model.tables.Customer;
 import com.hotel.model.tables.Reservation;
@@ -19,7 +20,7 @@ public class ReservationController {
     private final SessionFactory sessionFactory;
     private final RoomDao roomDao;
 
-    public ReservationController(SessionFactory sessionFactory, RoomDao roomDao){
+    public ReservationController(SessionFactory sessionFactory, RoomDao roomDao) {
         this.sessionFactory = sessionFactory;
         this.roomDao = roomDao;
     }
@@ -100,6 +101,7 @@ public class ReservationController {
                 }
             } catch (Exception rbEx) {
                 // Αγνοούμε σφάλμα rollback αν η σύνδεση έκλεισε ήδη
+                rbEx.printStackTrace();
             }
             return -1;
         }
